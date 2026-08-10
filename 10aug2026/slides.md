@@ -79,20 +79,40 @@ href="https://indico.cern.ch/event/930778/contributions/3912373/attachments/2063
 
 
 ---
+layout: two-cols
+---
 
 # Production Test Box (PTB)
 * Production Test Box (PTB) adapted from pCT project
 * pCT uses ALPIDE chips in Inner Barrel mode only
 * Implements the ALPIDE interface in gateware, and this is controlled by software on a PC via TCP/IP
 
+::right::
 
-<img src="/fig/ptb.png" width="700">
+<img src="/fig/ptbpcb.jpeg" width="700">
 
-# Test modes
-* Two different ways of testing ALPIDE chips: chip cable testing and string testing
+---
+layout: two-cols
+---
+
+# Chip cable testing
 * Chip cable testing happens on individual ALPIDE chips directly after bonding to chip cable
-* Chip and chip cable is inserted into a clamshell socket for direct connections to FPGA SoC
-* String testing happens during assembly into strings to test functionality in final configuration
+* Chip and chip cable is inserted into a clamshell socket for direct ALPIDE connections to FPGA SoC
+
+
+::right::
+
+<img src="/fig/clamshell.jpeg" width="700">
+
+---
+
+# String testing
+* String testing happens during and after assembly into strings
+* Tests chips in final configuration
+* No access to master-slave interface
+
+<img src="/fig/TC.jpg">
+
 
 ---
 
@@ -118,16 +138,6 @@ href="https://indico.cern.ch/event/930778/contributions/3912373/attachments/2063
 
 ---
 
-# Test qualification
-
-| GOLD |
-|------|
-|SILVER|
-|BRONZE|
-|WOOD|
-|NOK|
-
----
 
 
 # What's different about FoCal-E?
@@ -173,10 +183,6 @@ test itself.
 # Test system architecture
 
 <img src="/fig/ptb.svg" width="1080">
-
----
-
-# Development highlights
 
 ---
 
