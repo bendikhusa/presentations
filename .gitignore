@@ -1,2 +1,4 @@
 node_modules
 tags
+dist
+deploy.log
