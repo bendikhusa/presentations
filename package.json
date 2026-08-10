@@ -1,11 +1,10 @@
 {
-  "name": "10aug2026",
+  "name": "presentations",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "slidev",
-    "build": "slidev build",
-    "preview": "slidev preview",
+    "build": "bash scripts/build.sh",
     "export": "slidev export"
   },
   "dependencies": {
