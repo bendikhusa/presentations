@@ -70,6 +70,7 @@ class="text-red-500">NOK</span> scheme with tiered <span style="color:
 #FFD700">gold</span> / <span style="color: #C0C0C0">silver</span> / <span
 style="color: #CD7F32">bronze</span> subsets of <span class="text-green-500">OK</span>
 
+
 ::right::
 
 <a
@@ -98,6 +99,7 @@ layout: two-cols
 # Chip cable testing
 * Chip cable testing happens on individual ALPIDE chips directly after bonding to chip cable
 * Chip and chip cable is inserted into a clamshell socket for direct ALPIDE connections to FPGA SoC
+* We don't want to test the chip as much as to test the connections on the chip cable
 
 
 ::right::
@@ -110,7 +112,10 @@ layout: two-cols
 * String testing happens during and after assembly into strings
 * Tests chips in final configuration
 * No access to master-slave interface
+* Connection to strings via transition card that converts ZIF connectors to FireFly connectors
+<br>
 
+<br>
 <img src="/fig/TC.jpg">
 
 
@@ -122,9 +127,9 @@ layout: two-cols
   |------|-------------|------|
   | **Power test** | Measures voltage and current on the chip cable power rails and checks they are as expected | Chip cable |
   | **Chip ID** | Sweep chip IDs to check for stuck at faults here | Chip cable |
-  | **Register** | Writes six test patterns to most registers on the ALPIDE | Both |
-  | **High-speed link** | Runs the data link for 5 s and checks alignment and stability | Both |
-  | **FIFO** | Writes 4 patterns to all 32×128 pixel memory cells and verifies data | Both |
+  | **Register** | Writes six test patterns to R/W registers on the ALPIDE | Both |
+  | **High-speed link** | Reads the serial link and checks alignment and stability | Both |
+  | **FIFO** | Writes four test patterns to all 32 ALPIDE RRU FIFOs and verifies readback | Both |
 
 ---
 
@@ -132,8 +137,8 @@ layout: two-cols
 
   | Test | Test method | Test mode |
   |------|-------------|------|
-  | **Analog scan** | Pulses each row twice (below and above threshold) to find pixels that are dead or fire spuriously | String |
-  | **Digital scan** | Pulses each row and counts pixels that never respond, can't be masked, fire without input, or mask incorrectly | String |
+  | **Analog scan** | Inject charge into ALPIDE pixels (built-in) | String |
+  | **Digital scan** | Digital injection in pixel registers | String |
   | **Threshold scan** | Sweeps injection charge steps to create threshold S-curve | String |
 
 ---
@@ -151,7 +156,7 @@ So what changes?
 
 <div class="p-4 bg-blue-50 dark:bg-blue-950 border-l-4 border-blue-500 rounded-r shadow">
   <p class="font-bold text-blue-700 dark:text-blue-300">Note</p>
-  <p class="text-sm">String testing is very similar for FoCal-E because the Master-Slave interface is abstracted away</p>
+  <p class="text-sm">String testing is pretty much identical for FoCal-E because the Master-Slave interface is abstracted away</p>
 </div>
 
 
@@ -165,6 +170,8 @@ So what changes?
 | Parallel data readout S | Request data from the slave on the 4-bit DDR bus | Chip cable |
 | Single-ended CTRL M| Test that the single ended CTRL can control a slave | Chip cable
 | Single-ended CTRL S| Test control of chip by the single-ended CTRL | Chip cable |
+| BUSY test M | Assert BUSY line and check master BUSY_ON | Chip cable |
+| BUSY test S | Force busy with register write and check BUSY line | Chip cable |
 
 
 ---
@@ -181,7 +188,6 @@ test itself.
 
 
 # Test system architecture
-
 <img src="/fig/ptb.svg" width="1080">
 
 ---
@@ -419,3 +425,15 @@ This means that as long as we have a network connection, we can change everythin
 * Uses same TCP interface as the old pCT solution (and alpidectl)
 
 ---
+
+
+# Current status
+
+* Able to do some tests on strings for IB, Jie will talk about this
+* Full Linux system implemented and mostly working host code
+* Currently working on the gateware changes needed for the chip cable tests
+* Also troubleshooting a network issue
+* The goal is to be finished very soon, ideally before september
+
+---
+
