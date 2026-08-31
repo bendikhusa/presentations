@@ -82,14 +82,20 @@ layout: two-cols-header
 
 
 ---
-layout: image-right
-image: /fig/alpide.svg
+layout: two-cols
 ---
 
 # Work in progress
 * Outer Barrel master mode is implemented for strings, but high-speed link is not working correctly
 * Outer Barrel slave mode is partially implemented on string, but pending software work
 * Also need to implement master/slave interface from both sides for outer barrel chip cable
+
+::right::
+
+<img 
+    src="/fig/alpide.svg" width="450"
+/>
+
 
 
 ---
