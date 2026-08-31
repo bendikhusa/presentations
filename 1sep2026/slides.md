@@ -91,13 +91,6 @@ image: /fig/alpide.svg
 * Outer Barrel slave mode is partially implemented on string, but pending software work
 * Also need to implement master/slave interface from both sides for outer barrel chip cable
 
-::right::
-
-<img 
-    src="" width="450"
-/>
-
-
 
 ---
 layout: two-cols
