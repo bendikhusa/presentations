@@ -72,7 +72,7 @@ layout: two-cols-header
 
 ```
  ptb@ptb:~$ alpidectl discover
- MODE CONTROL REGION ID CHIP ID as well as development
+ MODE CONTROL REGION ID CHIP ID 
  IB                   2       0
  IB                   3       5
  OBM                  4      16
