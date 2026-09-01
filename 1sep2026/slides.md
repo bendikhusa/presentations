@@ -1,13 +1,13 @@
 ---
 theme: academic
-title: Pixel layer test system
+title: Pixel update
 author: Bendik Husa
 date: September 1, 2026
 katex: true
 mermaid: true
 ---
 
-# Pixel layer test system
+# Pixel update
 
 Bendik Husa<br>
 FoCal Lunch Meeting<br>
@@ -72,7 +72,7 @@ layout: two-cols-header
 
 ```
  ptb@ptb:~$ alpidectl discover
- MODE CONTROL REGION ID CHIP ID
+ MODE CONTROL REGION ID CHIP ID as well as development
  IB                   2       0
  IB                   3       5
  OBM                  4      16
@@ -152,15 +152,54 @@ td {
 ::right::
 
 
-* Project should have been done by the end of August but is not
+* Production tests should have been ready by the end of August but is not
+* Very high priority for development
 * Really hard to estimate time on OB master high-speed link because this is debugging
 * OB slave follows from this because it uses the same high-speed link
 * OB master/slave interface should be 1-2 weeks of work if everything goes smoothly
 * We have also spent a significant amount of time debugging hardware
 * We will send an inner barrel PTB to Kharkiv soon and we can add functionality remotely
 
+---
+
+# Python software from Jie
+* Inner Barrel string mode is implemented
+* He can do all the tests defined for the pCT PTB like analog scan and digital scan
+* I think he can do outer barrel on string as well but I need to get the FPGA design working 
+* Working on chip cable mode but this should be identical to string
+* Jie is remote but now we have Christian in-house to help with actual integration as well as development
+
+---
+layout: two-cols
+---
+
+# Main FPGA
+* Development of the main readout design is going forward but not convincingly
+* Focus is a bit unclear and we are not really working as a cohesive team
+* We have a team of five, but we are all distracted with other things
+* We will be trying to improve the structure of this effort
+* I hope to wrap up PTB soon to help
+
+::right::
+
+| Person | Current task | 
+| ------ | ------------ |
+| Bendik | PTB          |
+| Attiq  | RU control   |
+| Shoulong | RU Datapath |
+| Finn   | ALPIDE control |
+| Madalin | Beam testing (HW) | 
 
 
+---
 
+# Auxiliary FPGA
+* The auxiliary FPGA design is inherited from the ITS2 readout
+* Moved to a new FPGA
+* We will improve the scrubbing to not rewrite the FPGA continuously and add new communication links
+* Finishing this design is primarily a task for me when I get the time
+* Master students William and Sigrid made great progress on this the last year
+* We currently have no master students to work on this and the only recent progress was made by Johan who built the
+project with the new pinout to verify for Tivadar
 
 
