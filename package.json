@@ -15,5 +15,8 @@
     "mermaid": "^11.0.0",
     "slidev-theme-academic": "^3.0.1",
     "slidev-theme-dracula": "^0.2.5"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.62.1"
   }
 }
