@@ -186,23 +186,24 @@ backgroundSize: contain
 
 # FoCal-H (hadronic)
 
-* FoCal-H is constructed as a grid of copper tubes with scintillation fibers inside 
+* FoCal-H conceived as a grid of copper tubes with scintillation fibers inside 
 * Stackable design, with 5 layers of copper tubes epoxied together known as a raft
 * Will have 89 rafts, each made up of 1000 copper tubes, so 89000 tubes
 * Each copper tube has only one scintillation fiber, but these are bundled for readout
 * This is a lot of copper, and the whole detector will weigh about 7 tons
 ---
 layout: image-left
-image: /fig/coppertubes.png
+image: /fig/newhcal.png
 backgroundSize: contain
 ---
 
 # FoCal-H (hadronic)
-* The copper tubes act as an absorber for incident hadrons to interact with and generate showers to excite the
+* Difficult to produce, so now moving to grooved copper plates
+* The copper acts as an absorber for incident hadrons to interact with and generate showers to excite the
 scintillation fibers inside
 * To absorb as much as possible of the energy, we want it to be at least 5 interaction lengths. 
 * For this copper with voids, one interaction length is about $\lambda_{\text{int}} = 20\,\text{cm}$
-* The length of the copper tubes have been selected to be 110 cm
+* The length of the copper plates have been selected to be 110 cm
 
 
 ---
@@ -345,6 +346,7 @@ Tungsten, most photons would pass through the silicon
 - A: Probably cost, but also because the ALPIDE is very slow, with integration time of 5 µs. Pads can measure per bunch-crossing (25 ns)
 - Q: Why Tungsten instead of a thicker silicon detector?
 - A: The radiation length of Tungsten is 0.35 cm and the Molière radius is 0.89 cm, while for Silicon it is 9.37 cm and 4.94 cm respectively. This means more contained showers and a smaller detector. 
-
+two photons could make two pixels fire, but we would not know if there was one or two. Also, without Tungsten, most
+photons would pass through the silicon
 </v-clicks>
 
