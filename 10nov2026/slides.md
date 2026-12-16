@@ -327,26 +327,5 @@ backgroundSize: contain
 
 ---
 
-# Pixel assembly
-
-<GlbModel src="fig/step/string.glb" :exposure="0.65"/>
-
----
-
 # Questions
-
-<v-clicks>
-
-- Q: Does the ALPIDE pixel size mean that you can separate two photons that are 30 µm apart?
-- A: In principle two photons could make two pixels fire, but we would not know if there was one or two. Also, without
-Tungsten, most photons would pass through the silicon
-- Q: Could we replace all the pad layers with ALPIDEs and rely on the quasi-analog pixels?
-- A: Yes, this is done in the proton CT project as well as the EPICAL-2 prototype preceding FoCal
-- Follow-up Q: Why did FoCal go for pads in spite of this?
-- A: Probably cost, but also because the ALPIDE is very slow, with integration time of 5 µs. Pads can measure per bunch-crossing (25 ns)
-- Q: Why Tungsten instead of a thicker silicon detector?
-- A: The radiation length of Tungsten is 0.35 cm and the Molière radius is 0.89 cm, while for Silicon it is 9.37 cm and 4.94 cm respectively. This means more contained showers and a smaller detector. 
-two photons could make two pixels fire, but we would not know if there was one or two. Also, without Tungsten, most
-photons would pass through the silicon
-</v-clicks>
 

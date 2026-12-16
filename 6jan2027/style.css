@@ -1,0 +1,7 @@
+.slidev-page[data-slidev-no="1"] {
+  --cover-photo: url("./fig/alice.jpg");
+}
+
+.slidev-page:not([data-slidev-no="1"]) {
+  background-color: #f5efdf;
+}

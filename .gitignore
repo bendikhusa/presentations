@@ -2,3 +2,7 @@ node_modules
 tags
 dist
 deploy.log
+
+# Generated Slidev exports and local archives
+slides-export.pdf
+/10nov2026.zip

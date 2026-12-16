@@ -1,0 +1,50 @@
+{
+  "name": "systemrdl",
+  "scopeName": "source.systemrdl",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.systemrdl",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.systemrdl",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "string.quoted.double.systemrdl",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.systemrdl",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "keyword.declaration.systemrdl",
+      "match": "\\b(?:addrmap|regfile|reg|field|mem|signal|enum|struct|property|constraint)\\b"
+    },
+    {
+      "name": "keyword.other.systemrdl",
+      "match": "\\b(?:default|external|internal|alias)\\b"
+    },
+    {
+      "name": "variable.other.property.systemrdl",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*=(?!=))"
+    },
+    {
+      "name": "constant.language.systemrdl",
+      "match": "\\b(?:true|false|na|r|w|rw|rw1|w1|rclr|rset|woset|woclr|wot|wzs|wzc|wzt|wclr|wset|compact|regalign|fullalign)\\b"
+    },
+    {
+      "name": "constant.numeric.systemrdl",
+      "match": "(?i)\\b(?:[0-9][0-9_]*'(?:b[01_]+|o[0-7_]+|d[0-9_]+|h[0-9a-f_]+)|0x[0-9a-f_]+|[0-9][0-9_]*)\\b"
+    },
+    {
+      "name": "keyword.operator.assignment.systemrdl",
+      "match": "->|\\+=|%=|=(?!=)|@"
+    }
+  ]
+}
